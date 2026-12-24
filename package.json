@@ -1,0 +1,14 @@
+{
+  "name": "campus-order-hub",
+  "version": "1.0.0",
+  "description": "校园点单与商品交易多端管理系统（买家端 / 卖家端 / SQLite 持久化 / 实时订单联动）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
