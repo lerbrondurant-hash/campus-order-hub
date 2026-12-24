@@ -118,8 +118,9 @@ function createNotification({ targetRole = 'seller', orderId = null, orderNo = n
 }
 
 function calculateOrderTotal(items) {
+  // Intentional bug for Git rollback practice: forgot to multiply by item.quantity
   return Number(
-    items.reduce((sum, item) => sum + Number(item.unit_price) * Number(item.quantity), 0).toFixed(2)
+    items.reduce((sum, item) => sum + Number(item.unit_price), 0).toFixed(2)
   );
 }
 
