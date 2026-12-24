@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>买家端 · Campus Order Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">买</span>
+        <span>Campus Order Hub · 买家端</span>
+      </div>
+      <nav class="nav-links">
+        <span class="nav-link"><span class="live-dot" id="live-dot"></span>实时联动</span>
+        <a class="nav-link" href="/">首页</a>
+        <a class="nav-link active" href="/buyer.html">买家端</a>
+        <a class="nav-link" href="/seller.html">卖家端</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout-split">
+      <div>
+        <section class="card" style="margin-bottom: 20px;">
+          <h2>商品列表</h2>
+          <div class="toolbar">
+            <input type="text" id="search-input" placeholder="搜索商品名称或描述..." style="flex: 1; min-width: 180px;" />
+            <select id="category-select">
+              <option value="全部">全部分类</option>
+              <option value="饮品">饮品</option>
+              <option value="主食">主食</option>
+              <option value="小吃">小吃</option>
+              <option value="甜点">甜点</option>
+            </select>
+            <button class="btn btn-ghost" id="btn-refresh-products" type="button">刷新</button>
+          </div>
+          <div class="product-grid" id="product-grid">
+            <div class="empty-state">正在加载商品...</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h2 style="margin: 0;">我的订单</h2>
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-orders" type="button">刷新订单</button>
+          </div>
+          <div class="list-stack" id="order-list">
+            <div class="empty-state">暂无订单，快去右侧提交第一笔订单吧</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card" style="position: sticky; top: 76px;">
+        <h2>购物车与下单</h2>
+        <div id="cart-items" class="list-stack" style="margin-bottom: 14px;">
+          <div class="empty-state" style="padding: 14px;">购物车为空</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; margin-bottom: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+          <span>合计金额</span>
+          <span class="price" id="cart-total">¥0.00</span>
+        </div>
+
+        <form id="order-form" class="form-grid">
+          <div class="form-field">
+            <label for="buyer-name">收货人姓名</label>
+            <input id="buyer-name" type="text" placeholder="例如：张三" required />
+          </div>
+          <div class="form-field">
+            <label for="buyer-phone">联系电话</label>
+            <input id="buyer-phone" type="tel" placeholder="例如：13800138000" required />
+          </div>
+          <div class="form-field">
+            <label for="delivery-address">配送地址</label>
+            <input id="delivery-address" type="text" placeholder="例如：北苑 3 号楼 502" required />
+          </div>
+          <div class="form-field">
+            <label for="order-remark">订单备注（选填）</label>
+            <textarea id="order-remark" rows="2" placeholder="少糖 / 去冰 / 放门口"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" id="btn-submit-order">提交订单</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/api.js"></script>
+  <script src="/buyer.js"></script>
+</body>
+</html>
