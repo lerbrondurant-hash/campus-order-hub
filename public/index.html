@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Order Hub · 校园多端点单系统</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CO</span>
+        <span>Campus Order Hub</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="/">首页</a>
+        <a class="nav-link" href="/buyer.html">买家端</a>
+        <a class="nav-link" href="/seller.html">卖家端</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>校园点单与商品交易多端管理系统</h1>
+      <p>
+        基于 Node.js + SQLite + SSE 实时推送的前后端一体化项目。买家端下单、修改或取消订单后，
+        数据库实时更新，卖家端无需刷新即可收到新订单提醒并处理状态流转。
+      </p>
+    </section>
+
+    <section class="stats-row" id="portal-stats">
+      <div class="stat-card">
+        <div class="stat-label">在售商品数</div>
+        <div class="stat-value" id="stat-products">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">累计订单数</div>
+        <div class="stat-value" id="stat-orders">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待接单订单</div>
+        <div class="stat-value" id="stat-pending">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">累计营业额</div>
+        <div class="stat-value" id="stat-revenue">-</div>
+      </div>
+    </section>
+
+    <section class="portal-grid">
+      <div class="card portal-card">
+        <div>
+          <span class="portal-tag">Buyer Client</span>
+          <h2>买家端 · 浏览与下单</h2>
+          <ul>
+            <li>按关键词或分类筛选商品，查看实时库存</li>
+            <li>购物车加减数量并提交订单（事务扣减库存）</li>
+            <li>支持修改配送地址/备注、取消或删除订单</li>
+            <li>实时接收卖家接单、制作中、已完成状态更新</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="/buyer.html">进入买家端 →</a>
+      </div>
+
+      <div class="card portal-card">
+        <div>
+          <span class="portal-tag seller">Seller Client</span>
+          <h2>卖家端 · 接单与商品管理</h2>
+          <ul>
+            <li>SSE 实时弹出新订单消息通知与未读角标</li>
+            <li>一键推进订单状态（接单 / 制作中 / 完成 / 取消）</li>
+            <li>完整的商品增删改查（上架、下架、调价、补库存）</li>
+            <li>实时查看待接单数、进行中订单与营业额统计</li>
+          </ul>
+        </div>
+        <a class="btn btn-seller" href="/seller.html">进入卖家端 →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/api.js"></script>
+  <script>
+    async function loadStats() {
+      try {
+        const stats = await apiRequest('/api/stats');
+        document.getElementById('stat-products').textContent = stats.productCount ?? 0;
+        document.getElementById('stat-orders').textContent = stats.total_orders ?? 0;
+        document.getElementById('stat-pending').textContent = stats.pending_orders ?? 0;
+        document.getElementById('stat-revenue').textContent = formatPrice(stats.revenue);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+    loadStats();
+    connectEvents({
+      'order:created': loadStats,
+      'order:updated': loadStats,
+      'order:deleted': loadStats,
+      'product:changed': loadStats
+    });
+  </script>
+</body>
+</html>
